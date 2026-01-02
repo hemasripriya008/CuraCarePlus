@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "525354322075",
+    "project_id": "wound-tracker-d09df",
+    "storage_bucket": "wound-tracker-d09df.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:525354322075:android:615f58b47e9cf830c39e3e",
+        "android_client_info": {
+          "package_name": "com.example.wound_tracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvlmgyJ204GF2fgiMopFXb4cMnTrWMlNc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
