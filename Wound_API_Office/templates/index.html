@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-g">
+    <title>Wound Area Calculator</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        #result { margin-top: 20px; font-size: 1.2em; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Wound Area Calculator</h1>
+    <p>Select an image of a wound to calculate its area in pixels.</p>
+    <input type="file" id="woundImageFile" accept="image/*"><br><br>
+    <button onclick="calculateArea()">Calculate Area</button>
+    <div id="result"></div>
+
+    <script>
+        async function calculateArea() {
+            const fileInput = document.getElementById('woundImageFile');
+            const resultDiv = document.getElementById('result');
+            if (fileInput.files.length === 0) {
+                resultDiv.textContent = 'Please select a file first!';
+                return;
+            }
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+            resultDiv.textContent = 'Calculating...';
+            try {
+                const response = await fetch('http://127.0.0.1:5000/predict', {
+                    method: 'POST',
+                    body: formData,
+                });
+                const data = await response.json();
+                if (data.success) {
+                    resultDiv.textContent = `Wound Area: ${data.wound_area_pixels} pixels`;
+                } else {
+                    resultDiv.textContent = `Error: ${data.error}`;
+                }
+            } catch (error) {
+                resultDiv.textContent = 'Error: Could not connect to the server. Is it running?';
+            }
+        }
+    </script>
+</body>
+</html>
