@@ -1,4 +1,4 @@
-# CuraCarePlus - Wound Tracker System.
+# CuraCarePlus - Wound Tracker System
 
 CuraCarePlus is a healthcare application designed to track and analyze wound healing progress. It combines a mobile frontend for data management and an AI-powered backend for wound analysis.
 
